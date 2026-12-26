@@ -1,20 +1,95 @@
 # Hardware Architecture & Inter-Sheet Signals
 
-This document tracks the hierarchical signals routed between schematic sheets in `Rover_PCB_v1.kicad_sch`:
+This document defines the hardware architecture, power rails, Teensy 4.1 pinout, and inter-sheet signals for **`Rover_PCB_v1`** (`v1-breakout`).
 
-- `Power_Supply` (`sheets/Power_Supply.kicad_sch`)
-- `MCU_core` (`sheets/MCU_core.kicad_sch`)
-- `Motor_Drivers` (`sheets/Motor_Drivers.kicad_sch`)
-- `Sensors_IO` (`sheets/Sensors_IO.kicad_sch`)
+## System Overview
 
-## Inter-Sheet Hierarchical Signal Table
+| Subsystem | Sheet | Main Components | Notes |
+| :--- | :--- | :--- | :--- |
+| **Power Supply** | `sheets/Power_Supply.kicad_sch` | 4S Li-ion input (`J7`, XT60), `15A` fuse (`F1`), `12V` Buck (`U5`, ≥10 A), `5V` Buck (`U6`, ≥3 A), `VBAT_SENSE` divider (`R2=47k`, `R3=10k`) | Regulates 4S battery (`12.0 V – 16.8 V`) to safe `+12V` motor rail and `+5V` logic input |
+| **MCU Core** | `sheets/MCU_core.kicad_sch` | **Teensy 4.1** (`U1`, 48-pin 2×24 breakout) | Strictly **3.3 V logic** (NOT 5 V tolerant); powered via `+5V` on `VIN`, generates `+3V3` |
+| **Motor Drivers** | `sheets/Motor_Drivers.kicad_sch` | **3× TB6612FNG** breakout (`U2`, `U3`, `U4`) + **6× JGB37-520** 6-pin motor/encoder headers (`J1`–`J6`) | 4 motors active (`M1`–`M4`: `U2`, `U3`); 2 expansion channels (`M5`–`M6`: `U4`, `J5`, `J6`) marked **DNP** for 6-motor upgrade |
+| **Sensors & I/O** | `sheets/Sensors_IO.kicad_sch` | `I2C0` (`J8` + 4.7 kΩ pull-ups), `UART1` (`J9`), `SPI` (`J10`) | All expansion buses operate at **3.3 V** |
 
-| Signal Name | Source Sheet | Destination Sheet | Voltage / Type | Description |
+## Critical Hardware Engineering Notes
+
+> [!CAUTION]
+> **4S Lithium Battery vs. TB6612FNG `VM` Limit:** A fully charged 4S Li-ion/LiPo pack reaches **16.8 V**, which **exceeds** the TB6612FNG recommended maximum (`13.5 V`) and absolute maximum rating (`15 V`). **Never connect `+BATT` directly to `VM`!** `Power_Supply` includes a dedicated high-current **12 V buck module (`U5`)** to supply a regulated `+12V` rail to all TB6612FNG drivers and JGB37-520 12 V motors.
+
+> [!WARNING]
+> **Teensy 4.1 3.3 V Logic & JGB37-520 Encoders:** Teensy 4.1 GPIOs are **NOT 5 V tolerant**. All TB6612FNG logic pins (`VCC`, `PWMA/B`, `AIN1/2`, `BIN1/2`, `STBY`) and all JGB37-520 encoder headers (`ENC_VCC`) are powered from **`+3V3`**. Verify before powering on that your JGB37-520 Hall-effect encoder boards operate reliably at 3.3 V (if a specific batch requires 5 V, add level shifters or voltage dividers on `ENCx_A/B`).
+
+- **Safe Boot (`MOTOR_STBY`):** A shared `10k` pull-down resistor (`R1`) on `MOTOR_STBY` keeps all TB6612FNG outputs disabled while the Teensy 4.1 boots or resets.
+- **Battery Monitoring (`VBAT_SENSE`):** The `47k / 10k` voltage divider (`R2`, `R3`) with `100nF` filter cap (`C7`) scales `16.8 V` down to **`2.95 V`** (`< 3.3 V` safe for Teensy 4.1 ADC pin `41 / A17`). Scale factor: $V_{\text{batt}} = V_{\text{ADC}} \times \frac{47 + 10}{10} = V_{\text{ADC}} \times 5.7$.
+
+---
+
+## Power Rails
+
+| Rail | Source Sheet | Destination Sheets | Nominal / Range | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `_TBD_` | `Power_Supply` | `MCU_core` | e.g. `3.3V / Power` | Regulated logic supply rail |
-| `_TBD_` | `Power_Supply` | `Motor_Drivers` | e.g. `VBAT / Power` | Unregulated motor supply rail |
-| `_TBD_` | `MCU_core` | `Motor_Drivers` | e.g. `3.3V / PWM` | Motor speed/direction control signals |
-| `_TBD_` | `MCU_core` | `Sensors_IO` | e.g. `3.3V / I2C / SPI / UART` | Sensor communication bus and I/O lines |
-| `_TBD_` | `Sensors_IO` | `MCU_core` | e.g. `3.3V / Digital / Analog` | Sensor interrupts, encoders, and ADC feedback |
+| `+BATT` | `Power_Supply` (`J7` + `F1`) | `Power_Supply` (`U5`, `U6`, `R2`) | `14.8 V` (`12.0–16.8 V`) | Fused 4S Lithium battery bus (internal to `Power_Supply`) |
+| `+12V` | `Power_Supply` (`U5`) | `Motor_Drivers` (`U2`–`U4` `VM`) | `12.0 V` (≥10 A) | Regulated motor power rail for TB6612FNGs & JGB37-520s |
+| `+5V` | `Power_Supply` (`U6`) | `MCU_core` (`U1` `VIN_5V`) | `5.0 V` (≥3 A) | Regulated 5 V rail feeding Teensy 4.1 `VIN` |
+| `+3V3` | `MCU_core` (`U1` `3V3`) | `Motor_Drivers`, `Sensors_IO` | `3.3 V` | Logic supply for TB6612FNG `VCC`, encoders, and sensor buses |
+| `GND` | `Power_Supply` (`J7`) | All sheets | `0 V` | Common ground reference |
 
-> Replace the placeholder rows above as hierarchical pins and labels are finalized in KiCad.
+---
+
+## Inter-Sheet Hierarchical Signal Table (Global Labels)
+
+### Power Monitoring & Global Motor Enable
+
+| Signal Name | Teensy 4.1 Pin | Source Sheet | Destination Sheet | Voltage / Type | Description |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `VBAT_SENSE` | `41 (A17)` | `Power_Supply` | `MCU_core` | `0–2.95 V / Analog` | Scaled 4S battery voltage (`47k/10k` divider) |
+| `MOTOR_STBY` | `8` | `MCU_core` | `Motor_Drivers` | `3.3 V / Digital` | Shared standby/enable for `U2`, `U3`, `U4` (`10k` pull-down) |
+
+### Motor Control Signals (4 Active + 2 Expansion Ready)
+
+| Signal Name | Teensy 4.1 Pin | Source Sheet | Destination Sheet | Voltage / Type | Description |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `M1_PWM` | `2 (PWM)` | `MCU_core` | `Motor_Drivers` (`U2` `PWMA`) | `3.3 V / PWM` | Motor 1 speed PWM |
+| `M1_IN1` | `9` | `MCU_core` | `Motor_Drivers` (`U2` `AIN1`) | `3.3 V / Digital` | Motor 1 direction input 1 |
+| `M1_IN2` | `14 (A0)` | `MCU_core` | `Motor_Drivers` (`U2` `AIN2`) | `3.3 V / Digital` | Motor 1 direction input 2 |
+| `M2_PWM` | `3 (PWM)` | `MCU_core` | `Motor_Drivers` (`U2` `PWMB`) | `3.3 V / PWM` | Motor 2 speed PWM |
+| `M2_IN1` | `15 (A1)` | `MCU_core` | `Motor_Drivers` (`U2` `BIN1`) | `3.3 V / Digital` | Motor 2 direction input 1 |
+| `M2_IN2` | `16 (A2)` | `MCU_core` | `Motor_Drivers` (`U2` `BIN2`) | `3.3 V / Digital` | Motor 2 direction input 2 |
+| `M3_PWM` | `4 (PWM)` | `MCU_core` | `Motor_Drivers` (`U3` `PWMA`) | `3.3 V / PWM` | Motor 3 speed PWM |
+| `M3_IN1` | `17 (A3)` | `MCU_core` | `Motor_Drivers` (`U3` `AIN1`) | `3.3 V / Digital` | Motor 3 direction input 1 |
+| `M3_IN2` | `20 (A6)` | `MCU_core` | `Motor_Drivers` (`U3` `AIN2`) | `3.3 V / Digital` | Motor 3 direction input 2 |
+| `M4_PWM` | `5 (PWM)` | `MCU_core` | `Motor_Drivers` (`U3` `PWMB`) | `3.3 V / PWM` | Motor 4 speed PWM |
+| `M4_IN1` | `21 (A7)` | `MCU_core` | `Motor_Drivers` (`U3` `BIN1`) | `3.3 V / Digital` | Motor 4 direction input 1 |
+| `M4_IN2` | `22 (A8)` | `MCU_core` | `Motor_Drivers` (`U3` `BIN2`) | `3.3 V / Digital` | Motor 4 direction input 2 |
+| `M5_PWM` | `6 (PWM)` | `MCU_core` | `Motor_Drivers` (`U4` `PWMA`, DNP) | `3.3 V / PWM` | Motor 5 speed PWM (6-motor expansion) |
+| `M5_IN1` | `23 (A9)` | `MCU_core` | `Motor_Drivers` (`U4` `AIN1`, DNP) | `3.3 V / Digital` | Motor 5 direction input 1 (6-motor expansion) |
+| `M5_IN2` | `24 (A10)` | `MCU_core` | `Motor_Drivers` (`U4` `AIN2`, DNP) | `3.3 V / Digital` | Motor 5 direction input 2 (6-motor expansion) |
+| `M6_PWM` | `7 (PWM)` | `MCU_core` | `Motor_Drivers` (`U4` `PWMB`, DNP) | `3.3 V / PWM` | Motor 6 speed PWM (6-motor expansion) |
+| `M6_IN1` | `25 (A11)` | `MCU_core` | `Motor_Drivers` (`U4` `BIN1`, DNP) | `3.3 V / Digital` | Motor 6 direction input 1 (6-motor expansion) |
+| `M6_IN2` | `26 (A12)` | `MCU_core` | `Motor_Drivers` (`U4` `BIN2`, DNP) | `3.3 V / Digital` | Motor 6 direction input 2 (6-motor expansion) |
+
+### Quadrature Encoder Signals (JGB37-520)
+
+| Signal Name | Teensy 4.1 Pin | Source Sheet | Destination Sheet | Voltage / Type | Description |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `ENC1_A` / `ENC1_B` | `27` / `28` | `Motor_Drivers` (`J1`) | `MCU_core` | `3.3 V / Quadrature` | Motor 1 encoder channels A & B |
+| `ENC2_A` / `ENC2_B` | `29` / `30` | `Motor_Drivers` (`J2`) | `MCU_core` | `3.3 V / Quadrature` | Motor 2 encoder channels A & B |
+| `ENC3_A` / `ENC3_B` | `31` / `32` | `Motor_Drivers` (`J3`) | `MCU_core` | `3.3 V / Quadrature` | Motor 3 encoder channels A & B |
+| `ENC4_A` / `ENC4_B` | `33` / `34` | `Motor_Drivers` (`J4`) | `MCU_core` | `3.3 V / Quadrature` | Motor 4 encoder channels A & B |
+| `ENC5_A` / `ENC5_B` | `35` / `36` | `Motor_Drivers` (`J5`, DNP) | `MCU_core` | `3.3 V / Quadrature` | Motor 5 encoder channels A & B (6-motor expansion) |
+| `ENC6_A` / `ENC6_B` | `37` / `38` | `Motor_Drivers` (`J6`, DNP) | `MCU_core` | `3.3 V / Quadrature` | Motor 6 encoder channels A & B (6-motor expansion) |
+
+### Sensor & Communication Buses (`Sensors_IO`)
+
+| Signal Name | Teensy 4.1 Pin | Source Sheet | Destination Sheet | Voltage / Type | Description |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `UART1_RX` | `0 (RX1)` | `Sensors_IO` (`J9`) | `MCU_core` | `3.3 V / UART` | Serial1 RX (e.g. companion computer / GPS / telemetry) |
+| `UART1_TX` | `1 (TX1)` | `MCU_core` | `Sensors_IO` (`J9`) | `3.3 V / UART` | Serial1 TX |
+| `SPI_CS` | `10 (CS)` | `MCU_core` | `Sensors_IO` (`J10`) | `3.3 V / SPI` | SPI Chip Select |
+| `SPI_MOSI` | `11 (MOSI)` | `MCU_core` | `Sensors_IO` (`J10`) | `3.3 V / SPI` | SPI Master Out Slave In |
+| `SPI_MISO` | `12 (MISO)` | `Sensors_IO` (`J10`) | `MCU_core` | `3.3 V / SPI` | SPI Master In Slave Out |
+| `SPI_SCK` | `13 (SCK)` | `MCU_core` | `Sensors_IO` (`J10`) | `3.3 V / SPI` | SPI Clock |
+| `I2C_SDA` | `18 (SDA0)` | `MCU_core` | `Sensors_IO` (`J8`) | `3.3 V / I2C` | I2C0 Data (`4.7k` pull-up `R4`) |
+| `I2C_SCL` | `19 (SCL0)` | `MCU_core` | `Sensors_IO` (`J8`) | `3.3 V / I2C` | I2C0 Clock (`4.7k` pull-up `R5`) |
+
+> **Spare Teensy 4.1 Pins:** `39 (A15)` and `40 (A16)` are currently unassigned (marked No-Connect in `MCU_core`) and available for future sensors, status LEDs, or E-Stop feedback.

@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "felix_breakouts")(type "KiCad")(uri "${KIPRJMOD}/libs/symbols/felix_breakouts.kicad_sym")(options "")(descr "F.E.L.I.X. rover v1-breakout custom modules"))
+)
