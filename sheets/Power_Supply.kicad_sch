@@ -5,160 +5,121 @@
 	(uuid "4041514e-efa3-46ff-a8c0-2f589534589d")
 	(paper "A4")
 	(lib_symbols
-		(symbol "Device:C"
-			(pin_numbers
-				(hide yes)
-			)
+		(symbol "felix_breakouts:Battery_4S_Conn"
 			(pin_names
-				(offset 0.254)
+				(offset 1.016)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "C"
-				(at 0.635 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(effects (font (size 1.27 1.27)))
 			)
-			(property "Value" "C"
-				(at 0.635 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
+			(property "Value" "4S_LiIon_XT60"
+				(at 0 -7.62 0)
+				(effects (font (size 1.27 1.27)))
 			)
 			(property "Footprint" ""
-				(at 0.9652 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
 			)
 			(property "Datasheet" ""
 				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
+				(effects (font (size 1.27 1.27)) (hide yes))
 			)
-			(property "Description" "Unpolarized capacitor"
+			(property "Description" "4S Lithium Battery Input Connector (14.8V nom / 16.8V max)"
 				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(symbol "Battery_4S_Conn_0_1"
+				(rectangle
+					(start -10.16 2.54)
+					(end 10.16 -5.08)
+					(stroke (width 0.254) (type default))
+					(fill (type background))
 				)
 			)
-			(property "ki_keywords" "cap capacitor"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "C_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "C_0_1"
-				(polyline
-					(pts
-						(xy -2.032 0.762) (xy 2.032 0.762)
-					)
-					(stroke
-						(width 0.508)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.032 -0.762) (xy 2.032 -0.762)
-					)
-					(stroke
-						(width 0.508)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "C_1_1"
+			(symbol "Battery_4S_Conn_1_1"
 				(pin passive line
-					(at 0 3.81 270)
-					(length 2.794)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
+					(at 15.24 0.00 180)
+					(length 5.08)
+					(name "VBAT+" (effects (font (size 1.27 1.27))))
+					(number "1" (effects (font (size 1.27 1.27))))
 				)
 				(pin passive line
-					(at 0 -3.81 90)
-					(length 2.794)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
+					(at 15.24 -2.54 180)
+					(length 5.08)
+					(name "GND" (effects (font (size 1.27 1.27))))
+					(number "2" (effects (font (size 1.27 1.27))))
 				)
 			)
-			(embedded_fonts no)
+		)
+		(symbol "felix_breakouts:DC_DC_Buck_Module"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 5.08 0)
+				(effects (font (size 1.27 1.27)))
+			)
+			(property "Value" "DC_DC_Buck"
+				(at 0 -7.62 0)
+				(effects (font (size 1.27 1.27)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(property "Description" "DC-DC Step-Down Buck Converter Breakout Module"
+				(at 0 0 0)
+				(effects (font (size 1.27 1.27)) (hide yes))
+			)
+			(symbol "DC_DC_Buck_Module_0_1"
+				(rectangle
+					(start -12.70 2.54)
+					(end 12.70 -5.08)
+					(stroke (width 0.254) (type default))
+					(fill (type background))
+				)
+			)
+			(symbol "DC_DC_Buck_Module_1_1"
+				(pin power_in line
+					(at -17.78 0.00 0)
+					(length 5.08)
+					(name "VIN+" (effects (font (size 1.27 1.27))))
+					(number "1" (effects (font (size 1.27 1.27))))
+				)
+				(pin power_in line
+					(at -17.78 -2.54 0)
+					(length 5.08)
+					(name "VIN-" (effects (font (size 1.27 1.27))))
+					(number "2" (effects (font (size 1.27 1.27))))
+				)
+				(pin power_out line
+					(at 17.78 0.00 180)
+					(length 5.08)
+					(name "VOUT+" (effects (font (size 1.27 1.27))))
+					(number "3" (effects (font (size 1.27 1.27))))
+				)
+				(pin power_in line
+					(at 17.78 -2.54 180)
+					(length 5.08)
+					(name "VOUT-" (effects (font (size 1.27 1.27))))
+					(number "4" (effects (font (size 1.27 1.27))))
+				)
+			)
 		)
 		(symbol "Device:Fuse"
 			(pin_numbers
@@ -452,37 +413,42 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "felix_breakouts:Battery_4S_Conn"
+		(symbol "Device:C"
+			(pin_numbers
+				(hide yes)
+			)
 			(pin_names
-				(offset 1.016)
+				(offset 0.254)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 5.08 0)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
-			(property "Value" "4S_LiIon_XT60"
-				(at 0 -7.62 0)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
 			(property "Footprint" ""
-				(at 0 0 0)
+				(at 0.9652 -3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -503,7 +469,7 @@
 					)
 				)
 			)
-			(property "Description" "4S Lithium Battery Input Connector (14.8V nom / 16.8V max)"
+			(property "Description" "Unpolarized capacitor"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -514,24 +480,59 @@
 					)
 				)
 			)
-			(symbol "Battery_4S_Conn_0_1"
-				(rectangle
-					(start -10.16 2.54)
-					(end 10.16 -5.08)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
 					)
 				)
 			)
-			(symbol "Battery_4S_Conn_1_1"
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762) (xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762) (xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
 				(pin passive line
-					(at 15.24 0 180)
-					(length 5.08)
-					(name "VBAT+"
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -547,9 +548,9 @@
 					)
 				)
 				(pin passive line
-					(at 15.24 -2.54 180)
-					(length 5.08)
-					(name "GND"
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -567,27 +568,33 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "felix_breakouts:DC_DC_Buck_Module"
+		(symbol "power:+BATT"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
 			(pin_names
-				(offset 1.016)
+				(offset 0)
+				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 0 5.08 0)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
 				)
 			)
-			(property "Value" "DC_DC_Buck"
-				(at 0 -7.62 0)
+			(property "Value" "+BATT"
+				(at 0 3.556 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -618,7 +625,7 @@
 					)
 				)
 			)
-			(property "Description" "DC-DC Step-Down Buck Converter Breakout Module"
+			(property "Description" "Power symbol creates a global label with name \"+BATT\""
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -629,24 +636,60 @@
 					)
 				)
 			)
-			(symbol "DC_DC_Buck_Module_0_1"
-				(rectangle
-					(start -12.7 2.54)
-					(end 12.7 -5.08)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
+			(property "ki_keywords" "global power battery"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
 					)
 				)
 			)
-			(symbol "DC_DC_Buck_Module_1_1"
+			(symbol "+BATT_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+BATT_1_1"
 				(pin power_in line
-					(at -17.78 0 0)
-					(length 5.08)
-					(name "VIN+"
+					(at 0 0 90)
+					(length 0)
+					(name ""
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -654,60 +697,6 @@
 						)
 					)
 					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -17.78 -2.54 0)
-					(length 5.08)
-					(name "VIN-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_out line
-					(at 17.78 0 180)
-					(length 5.08)
-					(name "VOUT+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 17.78 -2.54 180)
-					(length 5.08)
-					(name "VOUT-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -996,145 +985,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "power:+BATT"
-			(power global)
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#PWR"
-				(at 0 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "+BATT"
-				(at 0 3.556 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Power symbol creates a global label with name \"+BATT\""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "global power battery"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "+BATT_0_1"
-				(polyline
-					(pts
-						(xy -0.762 1.27) (xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 2.54) (xy 0.762 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 0) (xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "+BATT_1_1"
-				(pin power_in line
-					(at 0 0 90)
-					(length 0)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "power:GND"
 			(power global)
 			(pin_numbers
@@ -1369,1102 +1219,37 @@
 	(text "POWER SUPPLY - 4S Lithium Battery Input (14.8V nom / 16.8V max)\nCRITICAL: 4S max voltage (16.8V) EXCEEDS TB6612FNG absolute maximum VM (15V)!\nU5 (Buck 12V, >=10A) regulates +BATT down to +12V for all TB6612FNG drivers & JGB37-520 motors.\nU6 (Buck 5V, >=3A) regulates +BATT down to +5V for Teensy 4.1 VIN and peripherals.\nVBAT_SENSE divider (47k / 10k): 16.8V -> 2.95V (safe for Teensy 4.1 3.3V ADC)."
 		(exclude_from_sim no)
 		(at 20.32 15.24 0)
-		(effects
-			(font
-				(size 1.4 1.4)
-			)
-			(justify left top)
-		)
+		(effects (font (size 1.4 1.4)) (justify left top))
 		(uuid "0941e9f5-f72b-5388-9903-647c545106c0")
-	)
-	(junction
-		(at 71.12 139.7)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "42376b80-1318-5107-836e-e7031f1f8c19")
-	)
-	(junction
-		(at 81.28 139.7)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "49580d52-145b-5bf3-bf9b-e90fbaaed219")
-	)
-	(wire
-		(pts
-			(xy 71.12 78.74) (xy 71.12 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0479e9df-60a6-52dc-802d-dd384fb55b67")
-	)
-	(wire
-		(pts
-			(xy 60.96 78.74) (xy 71.12 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "06b4363b-62be-5169-9480-30685370c2d2")
-	)
-	(wire
-		(pts
-			(xy 190.5 71.12) (xy 200.66 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0c4a0d27-fdf4-58ba-a154-eb5653302550")
-	)
-	(wire
-		(pts
-			(xy 190.5 68.58) (xy 200.66 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2896d31d-edde-51a2-8d4c-e7d72eef4bf8")
-	)
-	(wire
-		(pts
-			(xy 190.5 116.84) (xy 200.66 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2b8df02a-13f9-5990-9060-fee55c471e35")
-	)
-	(wire
-		(pts
-			(xy 200.66 68.58) (xy 200.66 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2f9ef1ed-4b79-56c9-9201-baffb4eb11ec")
-	)
-	(wire
-		(pts
-			(xy 154.94 71.12) (xy 144.78 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "31fd8e46-86f7-5249-b646-afcfd6f71b3a")
-	)
-	(wire
-		(pts
-			(xy 144.78 114.3) (xy 144.78 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "34927433-72bd-5d1d-8f3a-e85e3ac4096e")
-	)
-	(wire
-		(pts
-			(xy 144.78 116.84) (xy 144.78 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "395b779a-6392-5e17-8aa9-7dc4c1eaa087")
-	)
-	(wire
-		(pts
-			(xy 71.12 139.7) (xy 71.12 143.51)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "39ecafa2-0ba0-514a-9452-97b26732f76a")
-	)
-	(wire
-		(pts
-			(xy 82.55 76.2) (xy 93.98 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3bb99504-81bf-54a2-acfc-484cb3a04276")
-	)
-	(wire
-		(pts
-			(xy 200.66 116.84) (xy 200.66 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3f184101-80c4-5437-955f-18b74e82e2f5")
-	)
-	(wire
-		(pts
-			(xy 154.94 68.58) (xy 144.78 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "69ada395-0fe5-5e8f-9fc7-d9585f63e1f5")
-	)
-	(wire
-		(pts
-			(xy 81.28 139.7) (xy 88.9 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6c6ba07d-de88-589b-8dec-44b3a6b655b6")
-	)
-	(wire
-		(pts
-			(xy 144.78 68.58) (xy 144.78 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "75bf762e-3268-5084-b84c-b4c5c48b366c")
-	)
-	(wire
-		(pts
-			(xy 185.42 160.02) (xy 177.8 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a23993b1-78a4-4011-a128-0158d5037cb9")
-	)
-	(wire
-		(pts
-			(xy 71.12 139.7) (xy 81.28 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a4839187-5eb5-5bcd-bfa2-97e05c4df9c1")
-	)
-	(wire
-		(pts
-			(xy 162.56 160.02) (xy 152.4 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a5199e6c-c24c-43dc-93f4-737354cb03e6")
-	)
-	(wire
-		(pts
-			(xy 190.5 114.3) (xy 200.66 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b398d300-a4db-526b-b6ea-81449776cefa")
-	)
-	(wire
-		(pts
-			(xy 60.96 76.2) (xy 74.93 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b5e85715-8e23-5026-8bec-f7da74c8fce6")
-	)
-	(wire
-		(pts
-			(xy 154.94 116.84) (xy 144.78 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bcf3ee44-4d14-56ac-a87b-da96fd9d4bc5")
-	)
-	(wire
-		(pts
-			(xy 200.66 71.12) (xy 200.66 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bf4528a3-5ec2-52be-803f-bae768d5d34e")
-	)
-	(wire
-		(pts
-			(xy 200.66 114.3) (xy 200.66 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d2a2b9cb-b5ac-5005-8311-3b8cdf04d204")
-	)
-	(wire
-		(pts
-			(xy 81.28 139.7) (xy 81.28 143.51)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e4f2bfca-9ddf-5c36-b059-b9ff9532ba34")
-	)
-	(wire
-		(pts
-			(xy 154.94 114.3) (xy 144.78 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ede098df-7faf-5804-9de1-5dd34da372d0")
-	)
-	(wire
-		(pts
-			(xy 144.78 71.12) (xy 144.78 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f43e2c13-f893-5a3d-8640-1b4163596ca2")
-	)
-	(wire
-		(pts
-			(xy 71.12 135.89) (xy 71.12 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fadbb922-5ef3-58c2-a00b-1b8076d1c84a")
-	)
-	(global_label "VBAT_SENSE"
-		(shape output)
-		(at 88.9 139.7 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "587c4273-c807-5201-8680-dfb0695e9d93")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 88.9 139.7 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 185.42 160.02 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "0f973850-ba6d-5035-b873-fefd20841975")
-		(property "Reference" "#PWR215"
-			(at 185.42 156.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 185.42 163.83 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 185.42 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 185.42 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 185.42 160.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dd0ee8e4-358b-5d27-bb3b-ee1ef8ffacd2")
-		)
-		(instances
-			(project "Rover_PCB_v1"
-				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
-					(reference "#PWR215")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "felix_breakouts:DC_DC_Buck_Module")
-		(at 172.72 114.3 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "24635fe2-5a55-556c-82a8-971771e6b894")
-		(property "Reference" "U6"
-			(at 172.72 106.68 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Buck_5V_3A"
-			(at 172.72 121.92 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 172.72 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 172.72 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 172.72 114.3 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c49cf735-d38f-54ba-b1f3-c6aaa4a5a585")
-		)
-		(pin "2"
-			(uuid "b288e5ba-db18-50a9-acf7-2674ab7e8b3a")
-		)
-		(pin "3"
-			(uuid "156f02a5-81cf-597e-808f-732abeaa7288")
-		)
-		(pin "4"
-			(uuid "3313780b-860c-503d-8853-f1871b5e9c18")
-		)
-		(instances
-			(project "Rover_PCB_v1"
-				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
-					(reference "U6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+BATT")
-		(at 93.98 76.2 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "36bfec0a-bbbd-52a7-9282-c3aa4a226d29")
-		(property "Reference" "#PWR201"
-			(at 93.98 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+BATT"
-			(at 93.98 72.39 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 93.98 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 93.98 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 93.98 76.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e1011b87-4673-53ae-acec-0861f2fe1ba2")
-		)
-		(instances
-			(project "Rover_PCB_v1"
-				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
-					(reference "#PWR201")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 144.78 119.38 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "38a50f2c-8154-5529-90f1-c6c70de65b18")
-		(property "Reference" "#PWR208"
-			(at 144.78 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 144.78 123.19 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 144.78 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 144.78 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 144.78 119.38 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dc99c3e8-5d85-50b8-afd2-e596048150c2")
-		)
-		(instances
-			(project "Rover_PCB_v1"
-				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
-					(reference "#PWR208")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+BATT")
-		(at 144.78 111.76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "39302304-4b07-52f1-b6aa-fa37b65038db")
-		(property "Reference" "#PWR207"
-			(at 144.78 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+BATT"
-			(at 144.78 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 144.78 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 144.78 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 144.78 111.76 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "54090133-254d-5aab-a355-ee56d6b94dd9")
-		)
-		(instances
-			(project "Rover_PCB_v1"
-				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
-					(reference "#PWR207")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 71.12 132.08 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "46aaa498-425e-5ea7-a564-4712290dedb1")
-		(property "Reference" "R2"
-			(at 74.93 130.81 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "47k"
-			(at 74.93 133.35 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 71.12 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 71.12 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 71.12 132.08 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "24438ddd-3d7a-5531-9e2a-574f3148885d")
-		)
-		(pin "2"
-			(uuid "e4927ade-543c-5afe-8fa7-a567ee4c735d")
-		)
-		(instances
-			(project "Rover_PCB_v1"
-				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
-					(reference "R2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "felix_breakouts:DC_DC_Buck_Module")
-		(at 172.72 68.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "487d21e7-0b6e-5be0-9632-3545f98a4512")
-		(property "Reference" "U5"
-			(at 172.72 60.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Buck_12V_10A"
-			(at 172.72 76.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 172.72 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 172.72 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 172.72 68.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0e2efcdf-07f0-5ae7-95a2-ee9bf06c129c")
-		)
-		(pin "2"
-			(uuid "d7a587d8-8dea-58c9-96ce-19837e7ca1be")
-		)
-		(pin "3"
-			(uuid "7aba198e-9c19-55cb-832b-d2f0d58209b0")
-		)
-		(pin "4"
-			(uuid "d046cde5-d1ed-5cb7-afef-b8ff0da7dcf9")
-		)
-		(instances
-			(project "Rover_PCB_v1"
-				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
-					(reference "U5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 81.28 151.13 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "632c3cfa-911d-500b-a5a6-1b969300dca5")
-		(property "Reference" "#PWR213"
-			(at 81.28 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 81.28 154.94 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 81.28 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 81.28 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 81.28 151.13 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "71581809-0e5d-5d88-8b65-9d33026a8ced")
-		)
-		(instances
-			(project "Rover_PCB_v1"
-				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
-					(reference "#PWR213")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 71.12 147.32 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "6c9bdded-e84d-5fe6-aa47-48e8f08d0425")
-		(property "Reference" "R3"
-			(at 74.93 146.05 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 74.93 148.59 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 71.12 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 71.12 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 71.12 147.32 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b5dbabea-6bf7-5848-8d7a-1ff27359df2e")
-		)
-		(pin "2"
-			(uuid "6dc8c1d1-ffb6-5d77-8dc5-43f1a3e67a89")
-		)
-		(instances
-			(project "Rover_PCB_v1"
-				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
-					(reference "R3")
-					(unit 1)
-				)
-			)
-		)
 	)
 	(symbol
 		(lib_id "felix_breakouts:Battery_4S_Conn")
-		(at 45.72 76.2 0)
+		(at 45.72 76.20 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6cdbf449-a90e-5a32-aea1-17a9f70f3cad")
 		(property "Reference" "J7"
 			(at 45.72 68.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(effects (font (size 1.27 1.27)))
 		)
 		(property "Value" "4S_LiIon_XT60"
 			(at 45.72 83.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(effects (font (size 1.27 1.27)))
 		)
 		(property "Footprint" ""
-			(at 45.72 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(at 45.72 76.20 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Datasheet" ""
-			(at 45.72 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(at 45.72 76.20 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Description" ""
-			(at 45.72 76.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6460c2de-6778-5475-b025-c1120c82f3cd")
-		)
-		(pin "2"
-			(uuid "da83b2bc-828d-5a31-ba64-b6227160c42c")
-		)
+		(pin "1" (uuid "6460c2de-6778-5475-b025-c1120c82f3cd"))
+		(pin "2" (uuid "da83b2bc-828d-5a31-ba64-b6227160c42c"))
 		(instances
 			(project "Rover_PCB_v1"
 				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
@@ -2475,75 +1260,763 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 81.28 147.32 0)
+		(lib_id "Device:Fuse")
+		(at 78.74 76.20 90)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a7bed92f-591f-5e01-b62d-c272333264ea")
+		(property "Reference" "F1"
+			(at 78.74 72.39 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "15A"
+			(at 78.74 80.01 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 78.74 76.20 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 78.74 76.20 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "3c8d7a39-ac35-531a-b953-d59bebdf91e3"))
+		(pin "2" (uuid "6b9bcf22-b17e-5d75-9a40-39f21114642c"))
+		(instances
+			(project "Rover_PCB_v1"
+				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
+					(reference "F1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 60.96 76.20) (xy 74.93 76.20))
+		(stroke (width 0) (type default))
+		(uuid "b5e85715-8e23-5026-8bec-f7da74c8fce6")
+	)
+	(wire (pts (xy 82.55 76.20) (xy 93.98 76.20))
+		(stroke (width 0) (type default))
+		(uuid "3bb99504-81bf-54a2-acfc-484cb3a04276")
+	)
+	(symbol
+		(lib_id "power:+BATT")
+		(at 93.98 76.20 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "36bfec0a-bbbd-52a7-9282-c3aa4a226d29")
+		(property "Reference" "#PWR201"
+			(at 93.98 72.39 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Value" "+BATT"
+			(at 93.98 72.39 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 93.98 76.20 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 93.98 76.20 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "e1011b87-4673-53ae-acec-0861f2fe1ba2"))
+		(instances
+			(project "Rover_PCB_v1"
+				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
+					(reference "#PWR201")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 60.96 78.74) (xy 71.12 78.74))
+		(stroke (width 0) (type default))
+		(uuid "06b4363b-62be-5169-9480-30685370c2d2")
+	)
+	(wire (pts (xy 71.12 78.74) (xy 71.12 83.82))
+		(stroke (width 0) (type default))
+		(uuid "0479e9df-60a6-52dc-802d-dd384fb55b67")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 71.12 83.82 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f37e9461-c856-5656-8c33-46478796e900")
+		(property "Reference" "#PWR202"
+			(at 71.12 80.01 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Value" "GND"
+			(at 71.12 87.63 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 71.12 83.82 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 71.12 83.82 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "c6235701-b2f3-571b-a097-f0d6acd011b1"))
+		(instances
+			(project "Rover_PCB_v1"
+				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
+					(reference "#PWR202")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "felix_breakouts:DC_DC_Buck_Module")
+		(at 172.72 68.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "487d21e7-0b6e-5be0-9632-3545f98a4512")
+		(property "Reference" "U5"
+			(at 172.72 60.96 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "Buck_12V_10A"
+			(at 172.72 76.20 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 172.72 68.58 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 172.72 68.58 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "0e2efcdf-07f0-5ae7-95a2-ee9bf06c129c"))
+		(pin "2" (uuid "d7a587d8-8dea-58c9-96ce-19837e7ca1be"))
+		(pin "3" (uuid "7aba198e-9c19-55cb-832b-d2f0d58209b0"))
+		(pin "4" (uuid "d046cde5-d1ed-5cb7-afef-b8ff0da7dcf9"))
+		(instances
+			(project "Rover_PCB_v1"
+				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
+					(reference "U5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 154.94 68.58) (xy 144.78 68.58))
+		(stroke (width 0) (type default))
+		(uuid "69ada395-0fe5-5e8f-9fc7-d9585f63e1f5")
+	)
+	(wire (pts (xy 144.78 68.58) (xy 144.78 66.04))
+		(stroke (width 0) (type default))
+		(uuid "75bf762e-3268-5084-b84c-b4c5c48b366c")
+	)
+	(symbol
+		(lib_id "power:+BATT")
+		(at 144.78 66.04 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ccaaf741-67aa-5bea-8c49-681cf923f1d1")
+		(property "Reference" "#PWR203"
+			(at 144.78 62.23 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Value" "+BATT"
+			(at 144.78 62.23 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 144.78 66.04 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 144.78 66.04 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "664d9374-5e04-587f-859c-71dee945afd2"))
+		(instances
+			(project "Rover_PCB_v1"
+				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
+					(reference "#PWR203")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 154.94 71.12) (xy 144.78 71.12))
+		(stroke (width 0) (type default))
+		(uuid "31fd8e46-86f7-5249-b646-afcfd6f71b3a")
+	)
+	(wire (pts (xy 144.78 71.12) (xy 144.78 73.66))
+		(stroke (width 0) (type default))
+		(uuid "f43e2c13-f893-5a3d-8640-1b4163596ca2")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 144.78 73.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "834622a5-02c5-5ad0-9905-e7ca44d0dab4")
+		(property "Reference" "#PWR204"
+			(at 144.78 69.85 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Value" "GND"
+			(at 144.78 77.47 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 144.78 73.66 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 144.78 73.66 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "c6b5f30d-3604-5532-86dc-3996a6e38ceb"))
+		(instances
+			(project "Rover_PCB_v1"
+				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
+					(reference "#PWR204")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 190.50 68.58) (xy 200.66 68.58))
+		(stroke (width 0) (type default))
+		(uuid "2896d31d-edde-51a2-8d4c-e7d72eef4bf8")
+	)
+	(wire (pts (xy 200.66 68.58) (xy 200.66 66.04))
+		(stroke (width 0) (type default))
+		(uuid "2f9ef1ed-4b79-56c9-9201-baffb4eb11ec")
+	)
+	(symbol
+		(lib_id "power:+12V")
+		(at 200.66 66.04 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c0c5ce8a-7598-5e13-950e-5a071d028ddb")
+		(property "Reference" "#PWR205"
+			(at 200.66 62.23 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Value" "+12V"
+			(at 200.66 62.23 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 200.66 66.04 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 200.66 66.04 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "3467104a-04e8-5d8e-a603-f73962bd61d7"))
+		(instances
+			(project "Rover_PCB_v1"
+				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
+					(reference "#PWR205")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 190.50 71.12) (xy 200.66 71.12))
+		(stroke (width 0) (type default))
+		(uuid "0c4a0d27-fdf4-58ba-a154-eb5653302550")
+	)
+	(wire (pts (xy 200.66 71.12) (xy 200.66 73.66))
+		(stroke (width 0) (type default))
+		(uuid "bf4528a3-5ec2-52be-803f-bae768d5d34e")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 200.66 73.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "be802fb9-1eff-5dd6-a262-ab794d9caa6a")
+		(property "Reference" "#PWR206"
+			(at 200.66 69.85 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Value" "GND"
+			(at 200.66 77.47 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 200.66 73.66 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 200.66 73.66 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "dbd745dd-e0a0-552f-94df-e35b2671650e"))
+		(instances
+			(project "Rover_PCB_v1"
+				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
+					(reference "#PWR206")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "felix_breakouts:DC_DC_Buck_Module")
+		(at 172.72 114.30 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "24635fe2-5a55-556c-82a8-971771e6b894")
+		(property "Reference" "U6"
+			(at 172.72 106.68 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "Buck_5V_3A"
+			(at 172.72 121.92 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 172.72 114.30 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 172.72 114.30 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "c49cf735-d38f-54ba-b1f3-c6aaa4a5a585"))
+		(pin "2" (uuid "b288e5ba-db18-50a9-acf7-2674ab7e8b3a"))
+		(pin "3" (uuid "156f02a5-81cf-597e-808f-732abeaa7288"))
+		(pin "4" (uuid "3313780b-860c-503d-8853-f1871b5e9c18"))
+		(instances
+			(project "Rover_PCB_v1"
+				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
+					(reference "U6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 154.94 114.30) (xy 144.78 114.30))
+		(stroke (width 0) (type default))
+		(uuid "ede098df-7faf-5804-9de1-5dd34da372d0")
+	)
+	(wire (pts (xy 144.78 114.30) (xy 144.78 111.76))
+		(stroke (width 0) (type default))
+		(uuid "34927433-72bd-5d1d-8f3a-e85e3ac4096e")
+	)
+	(symbol
+		(lib_id "power:+BATT")
+		(at 144.78 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "39302304-4b07-52f1-b6aa-fa37b65038db")
+		(property "Reference" "#PWR207"
+			(at 144.78 107.95 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Value" "+BATT"
+			(at 144.78 107.95 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 144.78 111.76 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 144.78 111.76 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "54090133-254d-5aab-a355-ee56d6b94dd9"))
+		(instances
+			(project "Rover_PCB_v1"
+				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
+					(reference "#PWR207")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 154.94 116.84) (xy 144.78 116.84))
+		(stroke (width 0) (type default))
+		(uuid "bcf3ee44-4d14-56ac-a87b-da96fd9d4bc5")
+	)
+	(wire (pts (xy 144.78 116.84) (xy 144.78 119.38))
+		(stroke (width 0) (type default))
+		(uuid "395b779a-6392-5e17-8aa9-7dc4c1eaa087")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 144.78 119.38 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "38a50f2c-8154-5529-90f1-c6c70de65b18")
+		(property "Reference" "#PWR208"
+			(at 144.78 115.57 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Value" "GND"
+			(at 144.78 123.19 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 144.78 119.38 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 144.78 119.38 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "dc99c3e8-5d85-50b8-afd2-e596048150c2"))
+		(instances
+			(project "Rover_PCB_v1"
+				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
+					(reference "#PWR208")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 190.50 114.30) (xy 200.66 114.30))
+		(stroke (width 0) (type default))
+		(uuid "b398d300-a4db-526b-b6ea-81449776cefa")
+	)
+	(wire (pts (xy 200.66 114.30) (xy 200.66 111.76))
+		(stroke (width 0) (type default))
+		(uuid "d2a2b9cb-b5ac-5005-8311-3b8cdf04d204")
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 200.66 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "eef8f8c4-4d64-50e9-9218-bfcffa96e5f6")
+		(property "Reference" "#PWR209"
+			(at 200.66 107.95 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Value" "+5V"
+			(at 200.66 107.95 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 200.66 111.76 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 200.66 111.76 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "35ce42b4-aa2f-5dd4-ba1d-3e3c3834f7f0"))
+		(instances
+			(project "Rover_PCB_v1"
+				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
+					(reference "#PWR209")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 190.50 116.84) (xy 200.66 116.84))
+		(stroke (width 0) (type default))
+		(uuid "2b8df02a-13f9-5990-9060-fee55c471e35")
+	)
+	(wire (pts (xy 200.66 116.84) (xy 200.66 119.38))
+		(stroke (width 0) (type default))
+		(uuid "3f184101-80c4-5437-955f-18b74e82e2f5")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 200.66 119.38 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "dd3198b3-fecd-5dab-b1d7-ca475a2b7702")
+		(property "Reference" "#PWR210"
+			(at 200.66 115.57 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Value" "GND"
+			(at 200.66 123.19 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 200.66 119.38 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 200.66 119.38 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "3ca5e3ca-cfea-5630-b69a-bd7d5f42972f"))
+		(instances
+			(project "Rover_PCB_v1"
+				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
+					(reference "#PWR210")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 71.12 132.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "46aaa498-425e-5ea7-a564-4712290dedb1")
+		(property "Reference" "R2"
+			(at 74.93 130.81 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "47k"
+			(at 74.93 133.35 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 71.12 132.08 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 71.12 132.08 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "24438ddd-3d7a-5531-9e2a-574f3148885d"))
+		(pin "2" (uuid "e4927ade-543c-5afe-8fa7-a567ee4c735d"))
+		(instances
+			(project "Rover_PCB_v1"
+				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+BATT")
+		(at 71.12 128.27 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c94846a4-73fd-5ab6-a2a5-eb420c42168a")
+		(property "Reference" "#PWR211"
+			(at 71.12 124.46 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Value" "+BATT"
+			(at 71.12 124.46 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 71.12 128.27 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 71.12 128.27 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "5a85932e-74e2-5e7d-82dc-396da9f77eb9"))
+		(instances
+			(project "Rover_PCB_v1"
+				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
+					(reference "#PWR211")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 71.12 135.89) (xy 71.12 139.70))
+		(stroke (width 0) (type default))
+		(uuid "fadbb922-5ef3-58c2-a00b-1b8076d1c84a")
+	)
+	(wire (pts (xy 71.12 139.70) (xy 71.12 143.51))
+		(stroke (width 0) (type default))
+		(uuid "39ecafa2-0ba0-514a-9452-97b26732f76a")
+	)
+	(wire (pts (xy 71.12 139.70) (xy 81.28 139.70))
+		(stroke (width 0) (type default))
+		(uuid "a4839187-5eb5-5bcd-bfa2-97e05c4df9c1")
+	)
+	(wire (pts (xy 81.28 139.70) (xy 88.90 139.70))
+		(stroke (width 0) (type default))
+		(uuid "6c6ba07d-de88-589b-8dec-44b3a6b655b6")
+	)
+	(junction (at 71.12 139.70) (diameter 0) (color 0 0 0 0) (uuid "42376b80-1318-5107-836e-e7031f1f8c19"))
+	(junction (at 81.28 139.70) (diameter 0) (color 0 0 0 0) (uuid "49580d52-145b-5bf3-bf9b-e90fbaaed219"))
+	(hierarchical_label "VBAT_SENSE"
+		(shape output)
+		(at 88.90 139.70 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "e0ff48f4-ada4-57ae-b1af-70d7c119eeb9")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 71.12 147.32 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6c9bdded-e84d-5fe6-aa47-48e8f08d0425")
+		(property "Reference" "R3"
+			(at 74.93 146.05 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "10k"
+			(at 74.93 148.59 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 71.12 147.32 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 71.12 147.32 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "b5dbabea-6bf7-5848-8d7a-1ff27359df2e"))
+		(pin "2" (uuid "6dc8c1d1-ffb6-5d77-8dc5-43f1a3e67a89"))
+		(instances
+			(project "Rover_PCB_v1"
+				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 71.12 151.13 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "847cb86b-eb8c-5f75-adc3-cdc9eba030e1")
+		(property "Reference" "#PWR212"
+			(at 71.12 147.32 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Value" "GND"
+			(at 71.12 154.94 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 71.12 151.13 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 71.12 151.13 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "29e0f6d4-c5d3-5dc9-bd36-d73ab8223aeb"))
+		(instances
+			(project "Rover_PCB_v1"
+				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
+					(reference "#PWR212")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 81.28 139.70) (xy 81.28 143.51))
+		(stroke (width 0) (type default))
+		(uuid "e4f2bfca-9ddf-5c36-b059-b9ff9532ba34")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 81.28 147.32 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "71830f80-7324-5fbb-96ab-b1a68a217729")
 		(property "Reference" "C7"
 			(at 85.09 146.05 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(effects (font (size 1.27 1.27)))
 		)
 		(property "Value" "100nF"
 			(at 85.09 148.59 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(effects (font (size 1.27 1.27)))
 		)
 		(property "Footprint" ""
 			(at 81.28 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Datasheet" ""
 			(at 81.28 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Description" ""
-			(at 81.28 147.32 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c6911f74-9df9-5644-a6fd-bc540f858447")
-		)
-		(pin "2"
-			(uuid "92eac331-7d91-52c7-a48c-4862ff388794")
-		)
+		(pin "1" (uuid "c6911f74-9df9-5644-a6fd-bc540f858447"))
+		(pin "2" (uuid "92eac331-7d91-52c7-a48c-4862ff388794"))
 		(instances
 			(project "Rover_PCB_v1"
 				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
@@ -2555,230 +2028,35 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 144.78 73.66 0)
+		(at 81.28 151.13 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "834622a5-02c5-5ad0-9905-e7ca44d0dab4")
-		(property "Reference" "#PWR204"
-			(at 144.78 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(uuid "632c3cfa-911d-500b-a5a6-1b969300dca5")
+		(property "Reference" "#PWR213"
+			(at 81.28 147.32 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Value" "GND"
-			(at 144.78 77.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(at 81.28 154.94 0)
+			(effects (font (size 1.27 1.27)))
 		)
 		(property "Footprint" ""
-			(at 144.78 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(at 81.28 151.13 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Datasheet" ""
-			(at 144.78 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(at 81.28 151.13 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Description" ""
-			(at 144.78 73.66 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c6b5f30d-3604-5532-86dc-3996a6e38ceb")
-		)
+		(pin "1" (uuid "71581809-0e5d-5d88-8b65-9d33026a8ced"))
 		(instances
 			(project "Rover_PCB_v1"
 				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
-					(reference "#PWR204")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 71.12 151.13 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "847cb86b-eb8c-5f75-adc3-cdc9eba030e1")
-		(property "Reference" "#PWR212"
-			(at 71.12 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 71.12 154.94 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 71.12 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 71.12 151.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 71.12 151.13 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "29e0f6d4-c5d3-5dc9-bd36-d73ab8223aeb")
-		)
-		(instances
-			(project "Rover_PCB_v1"
-				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
-					(reference "#PWR212")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 162.56 160.02 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "84f88c87-e4c4-5217-a415-fb90c0bc0729")
-		(property "Reference" "#FLG01"
-			(at 162.56 156.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 162.56 156.21 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 162.56 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 162.56 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 162.56 160.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "186de2ed-08c1-59ef-b260-d7c306472f17")
-		)
-		(instances
-			(project "Rover_PCB_v1"
-				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
-					(reference "#FLG01")
+					(reference "#PWR213")
 					(unit 1)
 				)
 			)
@@ -2786,72 +2064,31 @@
 	)
 	(symbol
 		(lib_id "power:+BATT")
-		(at 152.4 160.02 0)
+		(at 152.40 160.02 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a1bb56ea-0804-5982-9dc5-7d2e9d4caf74")
 		(property "Reference" "#PWR214"
-			(at 152.4 156.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(at 152.40 156.21 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Value" "+BATT"
-			(at 152.4 156.21 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(at 152.40 156.21 0)
+			(effects (font (size 1.27 1.27)))
 		)
 		(property "Footprint" ""
-			(at 152.4 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(at 152.40 160.02 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Datasheet" ""
-			(at 152.4 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(at 152.40 160.02 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Description" ""
-			(at 152.4 160.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2a83460f-141d-5e77-9171-37cc5b977c23")
-		)
+		(pin "1" (uuid "2a83460f-141d-5e77-9171-37cc5b977c23"))
 		(instances
 			(project "Rover_PCB_v1"
 				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
@@ -2862,79 +2099,36 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:Fuse")
-		(at 78.74 76.2 90)
+		(lib_id "power:PWR_FLAG")
+		(at 152.40 160.02 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "a7bed92f-591f-5e01-b62d-c272333264ea")
-		(property "Reference" "F1"
-			(at 78.74 72.39 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(uuid "84f88c87-e4c4-5217-a415-fb90c0bc0729")
+		(property "Reference" "#FLG01"
+			(at 152.40 156.21 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Value" "15A"
-			(at 78.74 80.01 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(property "Value" "PWR_FLAG"
+			(at 152.40 156.21 0)
+			(effects (font (size 1.27 1.27)))
 		)
 		(property "Footprint" ""
-			(at 78.74 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(at 152.40 160.02 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Datasheet" ""
-			(at 78.74 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(at 152.40 160.02 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Description" ""
-			(at 78.74 76.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3c8d7a39-ac35-531a-b953-d59bebdf91e3")
-		)
-		(pin "2"
-			(uuid "6b9bcf22-b17e-5d75-9a40-39f21114642c")
-		)
+		(pin "1" (uuid "186de2ed-08c1-59ef-b260-d7c306472f17"))
 		(instances
 			(project "Rover_PCB_v1"
 				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
-					(reference "F1")
+					(reference "#FLG01")
 					(unit 1)
 				)
 			)
@@ -2942,307 +2136,35 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 200.66 73.66 0)
+		(at 177.80 160.02 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "be802fb9-1eff-5dd6-a262-ab794d9caa6a")
-		(property "Reference" "#PWR206"
-			(at 200.66 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(uuid "0f973850-ba6d-5035-b873-fefd20841975")
+		(property "Reference" "#PWR215"
+			(at 177.80 156.21 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Value" "GND"
-			(at 200.66 77.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(at 177.80 163.83 0)
+			(effects (font (size 1.27 1.27)))
 		)
 		(property "Footprint" ""
-			(at 200.66 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(at 177.80 160.02 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Datasheet" ""
-			(at 200.66 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(at 177.80 160.02 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Description" ""
-			(at 200.66 73.66 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dbd745dd-e0a0-552f-94df-e35b2671650e")
-		)
+		(pin "1" (uuid "dd0ee8e4-358b-5d27-bb3b-ee1ef8ffacd2"))
 		(instances
 			(project "Rover_PCB_v1"
 				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
-					(reference "#PWR206")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+12V")
-		(at 200.66 66.04 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "c0c5ce8a-7598-5e13-950e-5a071d028ddb")
-		(property "Reference" "#PWR205"
-			(at 200.66 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+12V"
-			(at 200.66 62.23 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 200.66 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 200.66 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 200.66 66.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3467104a-04e8-5d8e-a603-f73962bd61d7")
-		)
-		(instances
-			(project "Rover_PCB_v1"
-				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
-					(reference "#PWR205")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+BATT")
-		(at 71.12 128.27 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "c94846a4-73fd-5ab6-a2a5-eb420c42168a")
-		(property "Reference" "#PWR211"
-			(at 71.12 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+BATT"
-			(at 71.12 124.46 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 71.12 128.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 71.12 128.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 71.12 128.27 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5a85932e-74e2-5e7d-82dc-396da9f77eb9")
-		)
-		(instances
-			(project "Rover_PCB_v1"
-				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
-					(reference "#PWR211")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+BATT")
-		(at 144.78 66.04 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "ccaaf741-67aa-5bea-8c49-681cf923f1d1")
-		(property "Reference" "#PWR203"
-			(at 144.78 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+BATT"
-			(at 144.78 62.23 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 144.78 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 144.78 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 144.78 66.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "664d9374-5e04-587f-859c-71dee945afd2")
-		)
-		(instances
-			(project "Rover_PCB_v1"
-				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
-					(reference "#PWR203")
+					(reference "#PWR215")
 					(unit 1)
 				)
 			)
@@ -3250,307 +2172,35 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 177.8 160.02 180)
+		(at 177.80 160.02 180)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "d74e2ec6-f5cb-5096-9784-f7508aa302eb")
 		(property "Reference" "#FLG02"
-			(at 177.8 156.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(at 177.80 156.21 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Value" "PWR_FLAG"
-			(at 177.8 156.21 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(at 177.80 156.21 0)
+			(effects (font (size 1.27 1.27)))
 		)
 		(property "Footprint" ""
-			(at 177.8 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(at 177.80 160.02 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Datasheet" ""
-			(at 177.8 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+			(at 177.80 160.02 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Description" ""
-			(at 177.8 160.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e838ae03-2728-5a7b-9d66-a5e33008034d")
-		)
+		(pin "1" (uuid "e838ae03-2728-5a7b-9d66-a5e33008034d"))
 		(instances
 			(project "Rover_PCB_v1"
 				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
 					(reference "#FLG02")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 200.66 119.38 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "dd3198b3-fecd-5dab-b1d7-ca475a2b7702")
-		(property "Reference" "#PWR210"
-			(at 200.66 115.57 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 200.66 123.19 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 200.66 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 200.66 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 200.66 119.38 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3ca5e3ca-cfea-5630-b69a-bd7d5f42972f")
-		)
-		(instances
-			(project "Rover_PCB_v1"
-				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
-					(reference "#PWR210")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 200.66 111.76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "eef8f8c4-4d64-50e9-9218-bfcffa96e5f6")
-		(property "Reference" "#PWR209"
-			(at 200.66 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 200.66 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 200.66 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 200.66 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 200.66 111.76 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "35ce42b4-aa2f-5dd4-ba1d-3e3c3834f7f0")
-		)
-		(instances
-			(project "Rover_PCB_v1"
-				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
-					(reference "#PWR209")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 71.12 83.82 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "f37e9461-c856-5656-8c33-46478796e900")
-		(property "Reference" "#PWR202"
-			(at 71.12 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 71.12 87.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 71.12 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 71.12 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 71.12 83.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c6235701-b2f3-571b-a097-f0d6acd011b1")
-		)
-		(instances
-			(project "Rover_PCB_v1"
-				(path "/e071d7d2-7f3c-48b8-848a-a9016ab420d6/fa5509ab-49ff-4c25-a65e-256967bbb0cd"
-					(reference "#PWR202")
 					(unit 1)
 				)
 			)

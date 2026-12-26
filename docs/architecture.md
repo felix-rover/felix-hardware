@@ -36,7 +36,7 @@ This document defines the hardware architecture, power rails, Teensy 4.1 pinout,
 
 ---
 
-## Inter-Sheet Hierarchical Signal Table (Global Labels)
+## Inter-Sheet Hierarchical Signal Table (Hierarchical Labels & Sheet Pins)
 
 ### Power Monitoring & Global Motor Enable
 
