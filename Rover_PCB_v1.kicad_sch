@@ -36,7 +36,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "sheets\\MCU_core.kicad_sch"
+		(property "Sheetfile" "sheets/MCU_core.kicad_sch"
 			(at 27.94 131.3946 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -82,7 +82,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "sheets\\Sensors_IO.kicad_sch"
+		(property "Sheetfile" "sheets/Sensors_IO.kicad_sch"
 			(at 135.89 127.5846 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -128,7 +128,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "sheets\\Motor_Drivers.kicad_sch"
+		(property "Sheetfile" "sheets/Motor_Drivers.kicad_sch"
 			(at 138.43 69.1646 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -174,7 +174,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "sheets\\Power_Supply.kicad_sch"
+		(property "Sheetfile" "sheets/Power_Supply.kicad_sch"
 			(at 27.94 70.4346 0)
 			(show_name no)
 			(do_not_autoplace no)
