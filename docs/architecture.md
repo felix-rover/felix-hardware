@@ -9,7 +9,7 @@ This document defines the hardware architecture, power rails, Teensy 4.1 pinout,
 | **Power Supply** | `sheets/Power_Supply.kicad_sch` | 4S Li-ion input (`J7`, XT60), `15A` fuse (`F1`), `12V` Buck (`U5`, ≥10 A), `5V` Buck (`U6`, ≥3 A), `VBAT_SENSE` divider (`R2=47k`, `R3=10k`) | Regulates 4S battery (`12.0 V – 16.8 V`) to safe `+12V` motor rail and `+5V` logic input |
 | **MCU Core** | `sheets/MCU_core.kicad_sch` | **Teensy 4.1** (`U1`, 48-pin 2×24 breakout) | Strictly **3.3 V logic** (NOT 5 V tolerant); powered via `+5V` on `VIN`, generates `+3V3` |
 | **Motor Drivers** | `sheets/Motor_Drivers.kicad_sch` | **3× TB6612FNG** breakout (`U2`, `U3`, `U4`) + **6× JGB37-520** 6-pin motor/encoder headers (`J1`–`J6`) | 4 motors active (`M1`–`M4`: `U2`, `U3`); 2 expansion channels (`M5`–`M6`: `U4`, `J5`, `J6`) marked **DNP** for 6-motor upgrade |
-| **Sensors & I/O** | `sheets/Sensors_IO.kicad_sch` | `I2C0` (`J8` + 4.7 kΩ pull-ups), `UART1` (`J9`), `SPI` (`J10`) | All expansion buses operate at **3.3 V** |
+| **Sensors & I/O** | `sheets/Sensors_IO.kicad_sch` | **Adafruit 2472 BNO055 IMU** (`U7`, active, I2C `0x28`), **VL6180X ToF** (`U8`, optional/DNP, I2C `0x29`), `I2C0` (`J8` + 4.7 kΩ pull-ups), `UART1` (`J9`), `SPI` (`J10`) | All sensors and expansion buses operate strictly at **3.3 V** |
 
 ## Critical Hardware Engineering Notes
 
@@ -89,7 +89,9 @@ This document defines the hardware architecture, power rails, Teensy 4.1 pinout,
 | `SPI_MOSI` | `11 (MOSI)` | `MCU_core` | `Sensors_IO` (`J10`) | `3.3 V / SPI` | SPI Master Out Slave In |
 | `SPI_MISO` | `12 (MISO)` | `Sensors_IO` (`J10`) | `MCU_core` | `3.3 V / SPI` | SPI Master In Slave Out |
 | `SPI_SCK` | `13 (SCK)` | `MCU_core` | `Sensors_IO` (`J10`) | `3.3 V / SPI` | SPI Clock |
-| `I2C_SDA` | `18 (SDA0)` | `MCU_core` | `Sensors_IO` (`J8`) | `3.3 V / I2C` | I2C0 Data (`4.7k` pull-up `R4`) |
-| `I2C_SCL` | `19 (SCL0)` | `MCU_core` | `Sensors_IO` (`J8`) | `3.3 V / I2C` | I2C0 Clock (`4.7k` pull-up `R5`) |
+| `I2C_SDA` | `18 (SDA0)` | `MCU_core` | `Sensors_IO` (`J8`, `U7`, `U8`) | `3.3 V / I2C` | I2C0 Data (`4.7k` pull-up `R4`; BNO055 `0x28`, VL6180X `0x29`) |
+| `I2C_SCL` | `19 (SCL0)` | `MCU_core` | `Sensors_IO` (`J8`, `U7`, `U8`) | `3.3 V / I2C` | I2C0 Clock (`4.7k` pull-up `R5`) |
+| `IMU_RST` | `39 (A15)` | `MCU_core` | `Sensors_IO` (`U7` `RST`) | `3.3 V / Digital` | Hardware reset for Adafruit 2472 BNO055 IMU |
+| `TOF_XSHUT` | `40 (A16)` | `MCU_core` | `Sensors_IO` (`U8` `SHDN`, DNP) | `3.3 V / Digital` | Shutdown / enable control for optional VL6180X ToF |
 
-> **Spare Teensy 4.1 Pins:** `39 (A15)` and `40 (A16)` are currently unassigned (marked No-Connect in `MCU_core`) and available for future sensors, status LEDs, or E-Stop feedback.
+> **Note (Adafruit 2472 BNO055):** Always power `U7` `VIN` from **`+3V3`** (never `+5V`) so its onboard I2C level shifter keeps `SDA/SCL` within Teensy 4.1's 3.3 V limit.

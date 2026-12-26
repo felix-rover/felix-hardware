@@ -35,7 +35,7 @@ The root schematic (`Rover_PCB_v1.kicad_sch`) organizes the design into four mod
 | `Power_Supply` | `sheets/Power_Supply.kicad_sch` | 4S Li-ion input (`XT60` + `15A` fuse), `12V` motor buck, `5V` logic buck, and `VBAT_SENSE` divider |
 | `MCU_core` | `sheets/MCU_core.kicad_sch` | **Teensy 4.1** (48-pin breakout), 3.3 V logic pinout for 6 motors, 6 encoders, and sensor buses |
 | `Motor_Drivers` | `sheets/Motor_Drivers.kicad_sch` | **3× TB6612FNG** breakouts + **6× JGB37-520** motor/encoder headers (4 active, 2 DNP for 6-motor expansion) |
-| `Sensors_IO` | `sheets/Sensors_IO.kicad_sch` | 3.3 V expansion headers for `I2C0` (with 4.7 kΩ pull-ups), `UART1`, and `SPI` |
+| `Sensors_IO` | `sheets/Sensors_IO.kicad_sch` | **Adafruit 2472 BNO055 IMU** (active), **VL6180X ToF** (optional/DNP), and 3.3 V headers for `I2C0`, `UART1`, and `SPI` |
 
 > Inter-sheet signals are documented in [`docs/architecture.md`](docs/architecture.md).
 
