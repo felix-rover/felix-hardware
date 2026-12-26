@@ -1,0 +1,16 @@
+# KiCad 10 lock files
+*.lck
+~*.lck
+
+# KiCad backups and local history
+*-backups/
+.history/
+
+# Temporary, cache, and local project state files
+~*
+fp-info-cache
+*.kicad_prl
+
+# OS junk
+.DS_Store
+Thumbs.db
