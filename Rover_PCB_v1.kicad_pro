@@ -624,7 +624,61 @@
       "sort_asc": true,
       "sort_field": "Riferimento"
     },
-    "bus_aliases": {},
+    "bus_aliases": {
+      "ENCODERS": [
+        "ENC1_A",
+        "ENC1_B",
+        "ENC2_A",
+        "ENC2_B",
+        "ENC3_A",
+        "ENC3_B",
+        "ENC4_A",
+        "ENC4_B",
+        "ENC5_A",
+        "ENC5_B",
+        "ENC6_A",
+        "ENC6_B"
+      ],
+      "I2C0": [
+        "I2C_SDA",
+        "I2C_SCL"
+      ],
+      "MOTORS": [
+        "MOTOR_STBY",
+        "M1_PWM",
+        "M1_IN1",
+        "M1_IN2",
+        "M2_PWM",
+        "M2_IN1",
+        "M2_IN2",
+        "M3_PWM",
+        "M3_IN1",
+        "M3_IN2",
+        "M4_PWM",
+        "M4_IN1",
+        "M4_IN2",
+        "M5_PWM",
+        "M5_IN1",
+        "M5_IN2",
+        "M6_PWM",
+        "M6_IN1",
+        "M6_IN2"
+      ],
+      "SENSOR_CTRL": [
+        "IMU_RST",
+        "TOF_XSHUT"
+      ],
+      "SPI0": [
+        "SPI_SCK",
+        "SPI_MOSI",
+        "SPI_MISO",
+        "SPI_CS"
+      ],
+      "UART1": [
+        "UART1_TX",
+        "UART1_RX"
+      ]
+    },
     "connection_grid_size": 50.0,
     "drawing": {
       "dashed_lines_dash_length_ratio": 12.0,

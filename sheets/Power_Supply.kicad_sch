@@ -4,6 +4,12 @@
 	(generator_version "10.0")
 	(uuid "4041514e-efa3-46ff-a8c0-2f589534589d")
 	(paper "A4")
+	(title_block
+		(title "F.E.L.I.X. Rover - Power Supply (4S -> 12V / 6V / 5V)")
+		(date "2026-12-27")
+		(rev "v1-breakout")
+		(company "felix-rover")
+	)
 	(lib_symbols
 		(symbol "felix_breakouts:Battery_4S_Conn"
 			(pin_names
