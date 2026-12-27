@@ -6,9 +6,9 @@ This document defines the hardware architecture, power rails, Teensy 4.1 pinout,
 
 | Subsystem | Sheet | Main Components | Notes |
 | :--- | :--- | :--- | :--- |
-| **Power Supply** | `sheets/Power_Supply.kicad_sch` | 4S Li-ion input (`J7`, XT60), `15A` fuse (`F1`), `12V` Buck (`U5`, ≥10 A), `5V` Buck (`U6`, ≥3 A), `VBAT_SENSE` divider (`R2=47k`, `R3=10k`) | Regulates 4S battery (`12.0 V – 16.8 V`) to safe `+12V` motor rail and `+5V` logic input |
+| **Power Supply** | `sheets/Power_Supply.kicad_sch` | 4S Li-ion input (`J7`, XT60), `15A` fuse (`F1`), `12V` Buck (`U5`, ≥10 A), `6V` Servo Buck (`U9`, ≥10 A + `1000uF`), `5V` Buck (`U6`, ≥3 A), `VBAT_SENSE` divider (`R2=47k`, `R3=10k`) | Regulates 4S battery (`12.0 V – 16.8 V`) to isolated `+12V` motor rail, `+6V` steering servo rail, and `+5V` Teensy rail |
 | **MCU Core** | `sheets/MCU_core.kicad_sch` | **Teensy 4.1** (`U1`, 48-pin 2×24 breakout) | Strictly **3.3 V logic** (NOT 5 V tolerant); powered via `+5V` on `VIN`, generates `+3V3` |
-| **Motor Drivers** | `sheets/Motor_Drivers.kicad_sch` | **3× TB6612FNG** breakout (`U2`, `U3`, `U4`) + **6× JGB37-520** 6-pin motor/encoder headers (`J1`–`J6`) | 4 motors active (`M1`–`M4`: `U2`, `U3`); 2 expansion channels (`M5`–`M6`: `U4`, `J5`, `J6`) marked **DNP** for 6-motor upgrade |
+| **Motor Drivers** | `sheets/Motor_Drivers.kicad_sch` | **3× TB6612FNG** (`U2`–`U4`), **6× JGB37-520** headers (`J1`–`J6`), **PCA9685** (`U10`, I2C `0x40`) + **4× Miuzei 20 kg 270° Steering Servos** (`J11`–`J14`) | 4 drive motors active (`M1`–`M4`), 2 DNP (`M5`–`M6`); 4 steering servos (`CH0=FL`, `CH1=FR`, `CH2=RL`, `CH3=RR`, 12 spare channels) |
 | **Sensors & I/O** | `sheets/Sensors_IO.kicad_sch` | **Adafruit 2472 BNO055 IMU** (`U7`, active, I2C `0x28`), **VL6180X ToF** (`U8`, optional/DNP, I2C `0x29`), `I2C0` (`J8` + 4.7 kΩ pull-ups), `UART1` (`J9`), `SPI` (`J10`) | All sensors and expansion buses operate strictly at **3.3 V** |
 
 ## Critical Hardware Engineering Notes
@@ -30,6 +30,7 @@ This document defines the hardware architecture, power rails, Teensy 4.1 pinout,
 | :--- | :--- | :--- | :--- | :--- |
 | `+BATT` | `Power_Supply` (`J7` + `F1`) | `Power_Supply` (`U5`, `U6`, `R2`) | `14.8 V` (`12.0–16.8 V`) | Fused 4S Lithium battery bus (internal to `Power_Supply`) |
 | `+12V` | `Power_Supply` (`U5`) | `Motor_Drivers` (`U2`–`U4` `VM`) | `12.0 V` (≥10 A) | Regulated motor power rail for TB6612FNGs & JGB37-520s |
+| `+6V` | `Power_Supply` (`U9`) | `Motor_Drivers` (`U10` `V+`, `J11`–`J14`) | `6.0 V` (≥10 A) | Dedicated steering servo rail for 4× Miuzei 20 kg servos (`4.8–6.8 V`, isolated from `+5V`) |
 | `+5V` | `Power_Supply` (`U6`) | `MCU_core` (`U1` `VIN_5V`) | `5.0 V` (≥3 A) | Regulated 5 V rail feeding Teensy 4.1 `VIN` |
 | `+3V3` | `MCU_core` (`U1` `3V3`) | `Motor_Drivers`, `Sensors_IO` | `3.3 V` | Logic supply for TB6612FNG `VCC`, encoders, and sensor buses |
 | `GND` | `Power_Supply` (`J7`) | All sheets | `0 V` | Common ground reference |
@@ -89,8 +90,8 @@ This document defines the hardware architecture, power rails, Teensy 4.1 pinout,
 | `SPI_MOSI` | `11 (MOSI)` | `MCU_core` | `Sensors_IO` (`J10`) | `3.3 V / SPI` | SPI Master Out Slave In |
 | `SPI_MISO` | `12 (MISO)` | `Sensors_IO` (`J10`) | `MCU_core` | `3.3 V / SPI` | SPI Master In Slave Out |
 | `SPI_SCK` | `13 (SCK)` | `MCU_core` | `Sensors_IO` (`J10`) | `3.3 V / SPI` | SPI Clock |
-| `I2C_SDA` | `18 (SDA0)` | `MCU_core` | `Sensors_IO` (`J8`, `U7`, `U8`) | `3.3 V / I2C` | I2C0 Data (`4.7k` pull-up `R4`; BNO055 `0x28`, VL6180X `0x29`) |
-| `I2C_SCL` | `19 (SCL0)` | `MCU_core` | `Sensors_IO` (`J8`, `U7`, `U8`) | `3.3 V / I2C` | I2C0 Clock (`4.7k` pull-up `R5`) |
+| `I2C_SDA` | `18 (SDA0)` | `MCU_core` | `Sensors_IO` (`J8`, `U7`, `U8`), `Motor_Drivers` (`U10`) | `3.3 V / I2C` | I2C0 Data (`4.7k` pull-up `R4`; BNO055 `0x28`, VL6180X `0x29`, PCA9685 `0x40`) |
+| `I2C_SCL` | `19 (SCL0)` | `MCU_core` | `Sensors_IO` (`J8`, `U7`, `U8`), `Motor_Drivers` (`U10`) | `3.3 V / I2C` | I2C0 Clock (`4.7k` pull-up `R5`) |
 | `IMU_RST` | `39 (A15)` | `MCU_core` | `Sensors_IO` (`U7` `RST`) | `3.3 V / Digital` | Hardware reset for Adafruit 2472 BNO055 IMU |
 | `TOF_XSHUT` | `40 (A16)` | `MCU_core` | `Sensors_IO` (`U8` `SHDN`, DNP) | `3.3 V / Digital` | Shutdown / enable control for optional VL6180X ToF |
 

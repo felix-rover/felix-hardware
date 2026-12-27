@@ -32,9 +32,9 @@ The root schematic (`Rover_PCB_v1.kicad_sch`) organizes the design into four mod
 
 | Sheet Name | File | Responsibility |
 | :--- | :--- | :--- |
-| `Power_Supply` | `sheets/Power_Supply.kicad_sch` | 4S Li-ion input (`XT60` + `15A` fuse), `12V` motor buck, `5V` logic buck, and `VBAT_SENSE` divider |
+| `Power_Supply` | `sheets/Power_Supply.kicad_sch` | 4S Li-ion input (`XT60` + `15A` fuse), `12V` motor buck, `6V` steering servo buck, `5V` logic buck, and `VBAT_SENSE` divider |
 | `MCU_core` | `sheets/MCU_core.kicad_sch` | **Teensy 4.1** (48-pin breakout), 3.3 V logic pinout for 6 motors, 6 encoders, and sensor buses |
-| `Motor_Drivers` | `sheets/Motor_Drivers.kicad_sch` | **3× TB6612FNG** breakouts + **6× JGB37-520** motor/encoder headers (4 active, 2 DNP for 6-motor expansion) |
+| `Motor_Drivers` | `sheets/Motor_Drivers.kicad_sch` | **3× TB6612FNG** + **6× JGB37-520** drive motors (4 active, 2 DNP) + **PCA9685** (`0x40`) for **4× Miuzei 20 kg steering servos** |
 | `Sensors_IO` | `sheets/Sensors_IO.kicad_sch` | **Adafruit 2472 BNO055 IMU** (active), **VL6180X ToF** (optional/DNP), and 3.3 V headers for `I2C0`, `UART1`, and `SPI` |
 
 > Inter-sheet signals are documented in [`docs/architecture.md`](docs/architecture.md).
