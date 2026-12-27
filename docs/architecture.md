@@ -96,3 +96,43 @@ This document defines the hardware architecture, power rails, Teensy 4.1 pinout,
 | `TOF_XSHUT` | `40 (A16)` | `MCU_core` | `Sensors_IO` (`U8` `SHDN`, DNP) | `3.3 V / Digital` | Shutdown / enable control for optional VL6180X ToF |
 
 > **Note (Adafruit 2472 BNO055):** Always power `U7` `VIN` from **`+3V3`** (never `+5V`) so its onboard I2C level shifter keeps `SDA/SCL` within Teensy 4.1's 3.3 V limit.
+
+---
+
+## PCB Layout Preparation (`v1-breakout`)
+
+All 40 schematic symbols have verified footprints assigned and registered via [`fp-lib-table`](../fp-lib-table).
+
+### Custom Breakout Footprints (`libs/footprints/felix_breakouts.pretty/`)
+
+| Ref | Component | Footprint | Verified Mechanical Specs |
+| :--- | :--- | :--- | :--- |
+| `U1` | PJRC Teensy 4.1 | `felix_breakouts:Teensy_4.1` | `60.96 × 17.78 mm`, 2×24 THT (`2.54 mm` pitch, **`15.24 mm` / `0.6"`** row spacing) |
+| `U2`–`U4` | TB6612FNG Breakout (`U4` DNP) | `felix_breakouts:TB6612FNG_SparkFun_ROB14451` | `20.32 × 20.32 mm`, 2×8 THT (`2.54 mm` pitch, **`17.78 mm` / `0.7"`** row spacing) |
+| `U7` | Adafruit 2472 BNO055 IMU | `felix_breakouts:Adafruit_2472_BNO055` | `27.0 × 20.0 mm`, 1×6 `2.54 mm` header (`VIN, 3VO, GND, SDA, SCL, RST`), 4× M2.5 holes (`20 × 12 mm`) |
+| `U8` | VL6180X ToF (DNP) | `felix_breakouts:VL6180X_Breakout_6Pin` | `20.5 × 18.0 mm`, 1×6 `2.54 mm` header + 2× M2.5 holes |
+| `U10` | PCA9685 16-Ch (Adafruit 815) | `felix_breakouts:PCA9685_Adafruit_815` | `62.5 × 25.4 mm`, 4× M2.5 holes (`56.7 × 19.0 mm`), 6-pin control header (`GND, OE, SCL, SDA, VCC, V+`) + `CH0–CH3` |
+
+### Standard KiCad 10 Footprints
+
+| Ref | Component | Assigned Footprint |
+| :--- | :--- | :--- |
+| `J1`–`J6` | JGB37-520 Motor + Encoder (`J5`–`J6` DNP) | `Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical` |
+| `J7` | 4S Battery Input (`XT60`) | `Connector_AMASS:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal` |
+| `F1` | Main 15 A Blade Fuse | `Fuse:Fuseholder_Blade_ATO_Littelfuse_Pudenz_2_Pin` |
+| `U5`, `U6`, `U9` | Buck Modules (`12V`, `5V`, `6V`) | `TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-3-4-5.08_1x04_P5.08mm_Horizontal` (24 A rated screw terminals) |
+| `J8`, `J9` | `I2C0` / `UART1` Headers | `Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical` |
+| `J10` | `SPI` Header | `Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical` |
+| `J11`–`J14` | 4× Steering Servo Headers | `Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical` |
+| `R1`–`R5` | Resistors (THT) | `Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal` |
+| `C2, C4, C6, C7, C9` | `100nF` Decoupling Caps | `Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm` |
+| `C1, C3, C5` / `C10` / `C8` | Bulk Electrolytic Caps (`100uF` / `470uF` / `1000uF`) | `Capacitor_THT:CP_Radial_D6.3mm_P2.50mm` / `D8.0mm_P3.50mm` / `D10.0mm_P5.00mm` |
+
+### Configured PCB Netclasses (`Rover_PCB_v1.kicad_pro`)
+
+| Netclass | Nets | Track Width | Clearance | Via (Dia / Drill) |
+| :--- | :--- | :--- | :--- | :--- |
+| `Default` | Signals (`I2C`, `SPI`, `UART`, `PWM`, `DIR`, `ENC`) | `0.25 mm` | `0.20 mm` | `0.60 / 0.30 mm` |
+| `Power_Logic` | `+5V`, `+3V3` | `0.80 mm` | `0.25 mm` | `0.80 / 0.40 mm` |
+| `Power_HighCurrent` | `+BATT`, `+12V`, `+6V`, `GND`, `M*_OUT_*` | `2.00 mm` *(use copper zones/pours)* | `0.30 mm` | `1.00 / 0.50 mm` |
+

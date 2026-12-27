@@ -1048,6 +1048,24 @@
 			(embedded_fonts no)
 		)
 	)
+	(bus_alias "MOTORS"
+		(members "MOTOR_STBY" "M1_PWM" "M1_IN1" "M1_IN2" "M2_PWM" "M2_IN1" "M2_IN2" "M3_PWM" "M3_IN1" "M3_IN2" "M4_PWM" "M4_IN1" "M4_IN2" "M5_PWM" "M5_IN1" "M5_IN2" "M6_PWM" "M6_IN1" "M6_IN2")
+	)
+	(bus_alias "ENCODERS"
+		(members "ENC1_A" "ENC1_B" "ENC2_A" "ENC2_B" "ENC3_A" "ENC3_B" "ENC4_A" "ENC4_B" "ENC5_A" "ENC5_B" "ENC6_A" "ENC6_B")
+	)
+	(bus_alias "I2C0"
+		(members "I2C_SDA" "I2C_SCL")
+	)
+	(bus_alias "UART1"
+		(members "UART1_TX" "UART1_RX")
+	)
+	(bus_alias "SPI0"
+		(members "SPI_SCK" "SPI_MOSI" "SPI_MISO" "SPI_CS")
+	)
+	(bus_alias "SENSOR_CTRL"
+		(members "IMU_RST" "TOF_XSHUT")
+	)
 	(text "SENSORS & IO - 3.3V Expansion Headers & Onboard Sensor Breakouts (Teensy 4.1)\nU7: Adafruit 2472 BNO055 9-DOF IMU (Active, I2C 0x28, VIN=+3V3 for 3.3V I2C safety, RST=D39).\nU8: VL6180X ToF Distance Sensor (Optional/DNP, I2C 0x29, VIN=+3V3, SHDN=D40).\nJ8: I2C0 Bus (+3V3, GND, SDA, SCL) with 4.7k pull-ups R4/R5 (can be DNP if breakout pull-ups suffice).\nJ9: UART1 Bus (+3V3, GND, TX1, RX1) | J10: SPI Bus (+3V3, GND, SCK, MOSI, MISO, CS)."
 		(exclude_from_sim no)
 		(at 20.32 15.24 0)
@@ -1072,7 +1090,7 @@
 			(at 76.20 78.74 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
 			(at 76.20 68.58 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -1217,7 +1235,7 @@
 			(at 130.81 69.85 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 127.00 68.58 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -1299,7 +1317,7 @@
 			(at 156.21 69.85 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 152.40 68.58 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -1381,7 +1399,7 @@
 			(at 76.20 124.46 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
 			(at 76.20 114.30 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -1526,7 +1544,7 @@
 			(at 172.72 127.00 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
 			(at 172.72 114.30 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -1691,7 +1709,7 @@
 			(at 91.44 177.80 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "felix_breakouts:Adafruit_2472_BNO055"
 			(at 91.44 165.10 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -1851,7 +1869,7 @@
 			(at 172.72 177.80 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "felix_breakouts:VL6180X_Breakout_6Pin"
 			(at 172.72 165.10 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)

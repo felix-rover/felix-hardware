@@ -733,6 +733,24 @@
 			(embedded_fonts no)
 		)
 	)
+	(bus_alias "MOTORS"
+		(members "MOTOR_STBY" "M1_PWM" "M1_IN1" "M1_IN2" "M2_PWM" "M2_IN1" "M2_IN2" "M3_PWM" "M3_IN1" "M3_IN2" "M4_PWM" "M4_IN1" "M4_IN2" "M5_PWM" "M5_IN1" "M5_IN2" "M6_PWM" "M6_IN1" "M6_IN2")
+	)
+	(bus_alias "ENCODERS"
+		(members "ENC1_A" "ENC1_B" "ENC2_A" "ENC2_B" "ENC3_A" "ENC3_B" "ENC4_A" "ENC4_B" "ENC5_A" "ENC5_B" "ENC6_A" "ENC6_B")
+	)
+	(bus_alias "I2C0"
+		(members "I2C_SDA" "I2C_SCL")
+	)
+	(bus_alias "UART1"
+		(members "UART1_TX" "UART1_RX")
+	)
+	(bus_alias "SPI0"
+		(members "SPI_SCK" "SPI_MOSI" "SPI_MISO" "SPI_CS")
+	)
+	(bus_alias "SENSOR_CTRL"
+		(members "IMU_RST" "TOF_XSHUT")
+	)
 	(text "MCU CORE - Teensy 4.1 (v1-breakout)\nWARNING: All GPIO pins are strictly 3.3V logic (NOT 5V tolerant!).\n6x Motors (M1-M4 active, M5-M6 expansion ready) + 6x JGB37-520 Quadrature Encoders.\nReserved buses: UART1 (D0/D1), SPI (D10-D13), I2C0 (D18/D19), VBAT_SENSE (D41/A17)."
 		(exclude_from_sim no)
 		(at 25.40 20.32 0)
@@ -757,7 +775,7 @@
 			(at 203.20 175.26 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "felix_breakouts:Teensy_4.1"
 			(at 203.20 139.70 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)

@@ -243,7 +243,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "v1-breakout"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -510,10 +510,48 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
+        "track_width": 0.25,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.25,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Power_Logic",
+        "pcb_color": "rgba(0, 128, 255, 0.800)",
+        "priority": 2,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.8,
+        "tuning_profile": "",
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.3,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Power_HighCurrent",
+        "pcb_color": "rgba(220, 38, 38, 0.850)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 2.0,
+        "tuning_profile": "",
+        "via_diameter": 1.0,
+        "via_drill": 0.5,
         "wire_width": 6
       }
     ],
@@ -522,7 +560,36 @@
     },
     "net_colors": {},
     "netclass_assignments": {},
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "Power_HighCurrent",
+        "pattern": "+BATT"
+      },
+      {
+        "netclass": "Power_HighCurrent",
+        "pattern": "+12V"
+      },
+      {
+        "netclass": "Power_HighCurrent",
+        "pattern": "+6V"
+      },
+      {
+        "netclass": "Power_HighCurrent",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "Power_HighCurrent",
+        "pattern": "*/M*_OUT_*"
+      },
+      {
+        "netclass": "Power_Logic",
+        "pattern": "+5V"
+      },
+      {
+        "netclass": "Power_Logic",
+        "pattern": "+3V3"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {
@@ -624,61 +691,7 @@
       "sort_asc": true,
       "sort_field": "Riferimento"
     },
-    "bus_aliases": {
-      "ENCODERS": [
-        "ENC1_A",
-        "ENC1_B",
-        "ENC2_A",
-        "ENC2_B",
-        "ENC3_A",
-        "ENC3_B",
-        "ENC4_A",
-        "ENC4_B",
-        "ENC5_A",
-        "ENC5_B",
-        "ENC6_A",
-        "ENC6_B"
-      ],
-      "I2C0": [
-        "I2C_SDA",
-        "I2C_SCL"
-      ],
-      "MOTORS": [
-        "MOTOR_STBY",
-        "M1_PWM",
-        "M1_IN1",
-        "M1_IN2",
-        "M2_PWM",
-        "M2_IN1",
-        "M2_IN2",
-        "M3_PWM",
-        "M3_IN1",
-        "M3_IN2",
-        "M4_PWM",
-        "M4_IN1",
-        "M4_IN2",
-        "M5_PWM",
-        "M5_IN1",
-        "M5_IN2",
-        "M6_PWM",
-        "M6_IN1",
-        "M6_IN2"
-      ],
-      "SENSOR_CTRL": [
-        "IMU_RST",
-        "TOF_XSHUT"
-      ],
-      "SPI0": [
-        "SPI_SCK",
-        "SPI_MOSI",
-        "SPI_MISO",
-        "SPI_CS"
-      ],
-      "UART1": [
-        "UART1_TX",
-        "UART1_RX"
-      ]
-    },
+    "bus_aliases": {},
     "connection_grid_size": 50.0,
     "drawing": {
       "dashed_lines_dash_length_ratio": 12.0,

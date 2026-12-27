@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "felix_breakouts")(type "KiCad")(uri "${KIPRJMOD}/libs/footprints/felix_breakouts.pretty")(options "")(descr "F.E.L.I.X. rover v1-breakout custom module footprints"))
+)

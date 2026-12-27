@@ -1515,6 +1515,24 @@
 			(embedded_fonts no)
 		)
 	)
+	(bus_alias "MOTORS"
+		(members "MOTOR_STBY" "M1_PWM" "M1_IN1" "M1_IN2" "M2_PWM" "M2_IN1" "M2_IN2" "M3_PWM" "M3_IN1" "M3_IN2" "M4_PWM" "M4_IN1" "M4_IN2" "M5_PWM" "M5_IN1" "M5_IN2" "M6_PWM" "M6_IN1" "M6_IN2")
+	)
+	(bus_alias "ENCODERS"
+		(members "ENC1_A" "ENC1_B" "ENC2_A" "ENC2_B" "ENC3_A" "ENC3_B" "ENC4_A" "ENC4_B" "ENC5_A" "ENC5_B" "ENC6_A" "ENC6_B")
+	)
+	(bus_alias "I2C0"
+		(members "I2C_SDA" "I2C_SCL")
+	)
+	(bus_alias "UART1"
+		(members "UART1_TX" "UART1_RX")
+	)
+	(bus_alias "SPI0"
+		(members "SPI_SCK" "SPI_MOSI" "SPI_MISO" "SPI_CS")
+	)
+	(bus_alias "SENSOR_CTRL"
+		(members "IMU_RST" "TOF_XSHUT")
+	)
 	(text "MOTOR DRIVERS & STEERING SERVOS - 3x TB6612FNG + 6x JGB37-520 + PCA9685 (4x Miuzei 20kg Servos)\nM1-M4 (U2, U3): Active for 4-motor build | M5-M6 (U4, J5, J6): DNP / ready for 6-motor expansion.\nU10 (PCA9685, I2C 0x40): Drives 4x steering servos (CH0=FL, CH1=FR, CH2=RL, CH3=RR; CH4-15 spare).\nVM = +12V (regulated from 4S) | Servo V+ = +6V (dedicated 10A buck) | Logic & Encoders = +3V3."
 		(exclude_from_sim no)
 		(at 20.32 12.70 0)
@@ -1539,7 +1557,7 @@
 			(at 101.60 78.74 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "felix_breakouts:TB6612FNG_SparkFun_ROB14451"
 			(at 101.60 63.50 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -1909,7 +1927,7 @@
 			(at 41.91 64.77 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
 			(at 38.10 63.50 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -2018,7 +2036,7 @@
 			(at 57.15 64.77 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
 			(at 53.34 63.50 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -2127,7 +2145,7 @@
 			(at 248.92 76.20 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
 			(at 248.92 63.50 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -2292,7 +2310,7 @@
 			(at 335.28 76.20 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
 			(at 335.28 63.50 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -2457,7 +2475,7 @@
 			(at 101.60 139.70 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "felix_breakouts:TB6612FNG_SparkFun_ROB14451"
 			(at 101.60 124.46 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -2827,7 +2845,7 @@
 			(at 41.91 125.73 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
 			(at 38.10 124.46 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -2936,7 +2954,7 @@
 			(at 57.15 125.73 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
 			(at 53.34 124.46 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -3045,7 +3063,7 @@
 			(at 248.92 137.16 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
 			(at 248.92 124.46 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -3210,7 +3228,7 @@
 			(at 335.28 137.16 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
 			(at 335.28 124.46 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -3375,7 +3393,7 @@
 			(at 101.60 200.66 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "felix_breakouts:TB6612FNG_SparkFun_ROB14451"
 			(at 101.60 185.42 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -3745,7 +3763,7 @@
 			(at 41.91 186.69 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
 			(at 38.10 185.42 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -3854,7 +3872,7 @@
 			(at 57.15 186.69 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm"
 			(at 53.34 185.42 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -3963,7 +3981,7 @@
 			(at 248.92 198.12 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
 			(at 248.92 185.42 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -4128,7 +4146,7 @@
 			(at 335.28 198.12 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical"
 			(at 335.28 185.42 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -4293,7 +4311,7 @@
 			(at 181.61 39.37 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 177.80 38.10 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -4375,7 +4393,7 @@
 			(at 101.60 264.16 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "felix_breakouts:PCA9685_Adafruit_815"
 			(at 101.60 251.46 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -4650,7 +4668,7 @@
 			(at 49.53 252.73 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
 			(at 45.72 251.46 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -4759,7 +4777,7 @@
 			(at 190.50 259.08 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
 			(at 190.50 251.46 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -4894,7 +4912,7 @@
 			(at 243.84 259.08 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
 			(at 243.84 251.46 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -5029,7 +5047,7 @@
 			(at 297.18 259.08 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
 			(at 297.18 251.46 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -5164,7 +5182,7 @@
 			(at 350.52 259.08 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
 			(at 350.52 251.46 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
