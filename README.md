@@ -19,7 +19,8 @@ Rover_PCB_v1/
 │   ├── footprints/              # Custom PCB footprints (.pretty)
 │   └── 3dmodels/                # Custom 3D models (.step / .wrl)
 ├── docs/                        # Hardware documentation and signal architecture
-│   └── architecture.md          # Inter-sheet hierarchical signal table
+│   ├── architecture.md          # Inter-sheet hierarchical signal table
+│   └── schematics/              # Exported schematic sheet PNG views
 ├── production/                  # Released manufacturing outputs (Gerbers, BOM, CPL)
 │   ├── v1-breakout/             # v1 breakout-based hardware production artifacts
 │   └── v2-smd/                  # v2 integrated SMD hardware production artifacts
@@ -32,12 +33,29 @@ The root schematic (`Rover_PCB_v1.kicad_sch`) organizes the design into four mod
 
 | Sheet Name | File | Responsibility |
 | :--- | :--- | :--- |
-| `Power_Supply` | `sheets/Power_Supply.kicad_sch` | Battery input protection, voltage regulation, and power rails |
-| `MCU_core` | `sheets/MCU_core.kicad_sch` | Main microcontroller, reset/boot/SWD/JTAG, clocking, and decoupling |
-| `Motor_Drivers` | `sheets/Motor_Drivers.kicad_sch` | Motor control drivers, H-bridges, current sensing, and motor connectors |
-| `Sensors_IO` | `sheets/Sensors_IO.kicad_sch` | Sensor interfaces (I2C/SPI/UART/ADC), indicators, and peripheral headers |
+| `Power_Supply` | `sheets/Power_Supply.kicad_sch` | 4S Li-ion input (`XT60` + `15A` fuse), `12V` motor buck, `6V` steering servo buck, `5V` logic buck, and `VBAT_SENSE` divider |
+| `MCU_core` | `sheets/MCU_core.kicad_sch` | **Teensy 4.1** (48-pin breakout), 3.3 V logic pinout for 6 motors, 6 encoders, and sensor buses |
+| `Motor_Drivers` | `sheets/Motor_Drivers.kicad_sch` | **3× TB6612FNG** + **6× JGB37-520** drive motors (4 active, 2 DNP) + **PCA9685** (`0x40`) for **4× Miuzei 20 kg steering servos** |
+| `Sensors_IO` | `sheets/Sensors_IO.kicad_sch` | **Adafruit 2472 BNO055 IMU** (active), **VL6180X ToF** (optional/DNP), and 3.3 V headers for `I2C0`, `UART1`, and `SPI` |
 
 > Inter-sheet signals are documented in [`docs/architecture.md`](docs/architecture.md).
+
+## Schematic Views
+
+### Top-Level Architecture (`Rover_PCB_v1.kicad_sch`)
+![Top-Level Architecture](docs/schematics/Rover_PCB_v1.png)
+
+### Power Supply (`sheets/Power_Supply.kicad_sch`)
+![Power Supply Schematic](docs/schematics/Power_Supply.png)
+
+### MCU Core (`sheets/MCU_core.kicad_sch`)
+![MCU Core Schematic](docs/schematics/MCU_core.png)
+
+### Motor Drivers & Steering Servos (`sheets/Motor_Drivers.kicad_sch`)
+![Motor Drivers Schematic](docs/schematics/Motor_Drivers.png)
+
+### Sensors & Expansion I/O (`sheets/Sensors_IO.kicad_sch`)
+![Sensors and IO Schematic](docs/schematics/Sensors_IO.png)
 
 ## Versioning Strategy
 
